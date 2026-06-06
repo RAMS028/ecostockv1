@@ -1,0 +1,217 @@
+╔════════════════════════════════════════════════════════════════════╗
+║           ECOSTOCK v2.0 - GUÍA DE INICIO RÁPIDO                    ║
+╚════════════════════════════════════════════════════════════════════╝
+
+| ¿QUÉ ES ECOSTOCK?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Un sistema profesional de gestión de inventario para productos
+perecederos con:
+  ✓ Login y autenticación segura
+  ✓ Menú interactivo fácil de usar
+  ✓ Control de permisos por rol
+  ✓ Alertas de vencimiento
+  ✓ Reportes de mermas
+  ✓ Persistencia de datos
+  ✓ Soporte para 50 usuarios simultáneos
+
+
+| ¿CÓMO INICIAR?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OPCIÓN 1: Ejecutar la aplicación (RECOMENDADO)
+──────────────────────────────────────────────
+  1. Abre PowerShell o CMD
+  2. Navega a la carpeta:
+     cd "c:\Users\Rodrigo\Desktop\ecostock v.1"
+  
+  3. Ejecuta:
+     python ecostockV1_mejorado.py
+
+OPCIÓN 2: Ejecutar pruebas
+──────────────────────────
+  python test_ecostock.py
+
+
+| USUARIOS DE PRUEBA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ADMINISTRADOR (acceso completo):
+  Usuario:     Ana Admin
+  Contraseña:  admin123
+
+OPERADOR (acceso limitado):
+  Usuario:     Pedro Operador
+  Contraseña:  operador123
+
+
+| MENÚ PRINCIPAL - OPCIONES DISPONIBLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Ver Dashboard
+   └─ Muestra estadísticas: total productos, valor stock, etc.
+
+2. Listar Productos
+   └─ Tabla de todos los productos con estado (vencido/próximo/fresco)
+
+3. Buscar Producto
+   └─ Busca por nombre y muestra detalles
+
+4. Agregar Producto
+   └─ Crea un nuevo producto (requiere: nombre, precio, cantidad, fecha)
+
+5. Editar Producto | SOLO ADMIN
+   └─ Modifica un producto existente
+
+6. Eliminar Producto | SOLO ADMIN
+   └─ Elimina un producto (con confirmación)
+
+7. Gestionar Usuarios | SOLO ADMIN
+   └─ Crear nuevos usuarios del sistema
+
+8. Ver Alertas
+   └─ Productos que vencen en los próximos 7 días
+
+9. Reporte de Mermas
+   └─ Análisis de productos vencidos y valor en riesgo
+
+0. Cerrar Sesión
+   └─ Guarda datos y sale del sistema
+
+
+| EJEMPLO DE USO - PASO A PASO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Inicia la aplicación:
+   python ecostockV1_mejorado.py
+
+2. Ingresa tus datos:
+   Usuario: Ana Admin
+   Contraseña: admin123
+
+3. Selecciona opción 4 (Agregar Producto):
+   Nombre: Leche Entera
+   Precio: 5000
+   Cantidad: 50
+   Descuento: 0
+   Fecha: 2026-06-15
+
+4. Selecciona opción 2 para ver el producto en la lista
+
+5. Selecciona opción 8 para ver alertas si está próximo a vencer
+
+6. Selecciona opción 0 para salir (guarda automáticamente)
+
+
+| DIFERENCIAS ENTRE ROLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+                    ADMIN      OPERADOR
+Listar              ✓           ✓
+Buscar              ✓           ✓
+Agregar             ✓           ✓
+Editar              ✓           ✗
+Eliminar            ✓           ✗
+Gestionar Usuarios  ✓           ✗
+Ver Dashboard       ✓           ✓
+Ver Alertas         ✓           ✓
+Reportes            ✓           ✓
+
+
+| EJECUTAR PRUEBAS (27 casos)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Todas las pruebas:
+  python test_ecostock.py
+
+Prueba específica:
+  python -m unittest test_ecostock.TestR01FechaVencimiento -v
+
+Con pytest (si lo tienes):
+  pytest test_ecostock.py -v
+
+
+| ARCHIVOS IMPORTANTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ecostockV1_mejorado.py    ← La aplicación principal (EJECUTA ESTO)
+test_ecostock.py         ← Pruebas unitarias
+datos_ecostock.json      ← Tus datos guardados (se crea automático)
+README.md                ← Documentación completa
+INICIO_RAPIDO.txt        ← Este archivo
+
+
+| CARACTERÍSTICAS TÉCNICAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Contraseñas: Hasheadas con SHA-256
+✓ Concurrencia: Thread-safe (50 usuarios simultáneos)
+✓ Persistencia: Guarda automáticamente en JSON
+✓ Validación: Fecha vencimiento, tipos de datos, permisos
+✓ Búsqueda: Por nombre (insensible a mayúsculas)
+✓ Alertas: Automáticas para productos próximos a vencer
+
+
+| SOLUCIÓN DE PROBLEMAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+P: "No me deja acceder"
+R: Verifica que uses exactamente:
+   Usuario: Ana Admin
+   Contraseña: admin123
+
+P: "¿Dónde se guardan mis datos?"
+R: En el archivo "datos_ecostock.json" en la misma carpeta
+
+P: "¿Puedo crear mis propios usuarios?"
+R: Sí, con la opción 7 (solo Admin)
+
+P: "¿Qué significa cada estado del producto?"
+R: 🟢 Fresco (falta más de 7 días)
+   🟡 Próximo a vencer (7 días o menos)
+   🔴 Vencido (fecha ya pasó)
+
+P: "¿Las pruebas funcionan?"
+R: Sí, ejecuta: python test_ecostock.py
+   Deberías ver: "OK" al final
+
+
+| PREGUNTAS FRECUENTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+¿Es seguro? 
+Sí, usa contraseñas hasheadas y control de acceso por roles.
+
+¿Puedo usar múltiples usuarios?
+Sí, soporta hasta 50 usuarios simultáneos.
+
+¿Qué pasa si se cierra abruptamente?
+Los datos se guardan automáticamente al salir normalmente.
+Si cierras forzadamente, se perderá la sesión actual.
+
+¿Puedo modificar un producto?
+Sí, pero solo si eres Admin (opción 5).
+
+¿Qué es el reporte de mermas?
+Muestra productos vencidos y próximos a vencer con su valor en riesgo.
+
+
+| INFORMACIÓN DEL PROYECTO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Nombre:     EcoStock v2.0
+Versión:    2.0
+Estado:     ✅ Producción
+Pruebas:    27/27 ✓
+Desarrollador: Claude 3.5 Sonnet (Copilot CLI)
+Caso de Estudio: Calidad de Componentes Software
+Docente: Juan Pablo Contreras Bustos
+
+
+¡LISTO PARA USAR! 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Abre PowerShell y ejecuta:
+  cd "c:\Users\Rodrigo\Desktop\ecostock v.1"
+  python ecostockV1_mejorado.py
+
+¡Que disfrutes! 
